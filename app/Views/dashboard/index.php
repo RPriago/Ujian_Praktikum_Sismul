@@ -121,7 +121,6 @@
                     </button>
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav mx-auto">
-                            <li class="nav-item"><a class="nav-link active font-oswald" href="/dashboard">DASHBOARD</a></li>
                             <li class="nav-item"><a class="nav-link font-oswald" href="/lapangan">MASTER LAPANGAN</a></li>
                         </ul>
                         <div class="d-flex text-white align-items-center">
@@ -137,8 +136,8 @@
                     <div class="col-md-7">
                         <p class="text-white-50 font-oswald letter-spacing-2 mb-2">LIVE MONITORING SYSTEM</p>
                         <h1 class="display-3 fw-bold mb-4 text-white">
-                            PAPAN SKOR & TIMER<br>
-                            <span style="color: #212529;">PERTANDINGAN</span>
+                            TIMER SEWA<br>
+                            <span style="color: #212529;">LAPANGAN RF SPORT</span>
                         </h1>
                         <a href="/sewa/create" class="btn btn-ghost px-5 py-3 mt-3">
                             BUKA SEWA BARU <i class="bi bi-arrow-right ms-2"></i>

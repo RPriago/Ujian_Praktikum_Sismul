@@ -23,23 +23,41 @@
         /* Gradient gelap agar form login tetap mudah dibaca */
         .bg-overlay {
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: linear-gradient(135deg, rgba(227, 24, 55, 0.8) 0%, rgba(0, 0, 0, 0.9) 100%);
             z-index: -1;
         }
 
-        h1, h2, h3, h4, h5, .font-oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        .font-oswald {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
 
         .card-sporty {
             background: rgba(20, 20, 20, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-top: 5px solid #e31837; /* Aksen merah di atas untuk card login */
+            border-top: 5px solid #e31837;
+            /* Aksen merah di atas untuk card login */
             border-radius: 0;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
         }
 
         /* Form Dark Mode */
-        .form-label { font-family: 'Oswald', sans-serif; color: #adb5bd; letter-spacing: 1px; font-size: 0.9rem; }
+        .form-label {
+            font-family: 'Oswald', sans-serif;
+            color: #adb5bd;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
         .form-control {
             background-color: #212529;
             color: #fff;
@@ -47,6 +65,7 @@
             border-radius: 0;
             padding: 12px;
         }
+
         .form-control:focus {
             background-color: #2b3035;
             color: #fff;
@@ -66,14 +85,18 @@
             padding: 14px;
             font-size: 1.1rem;
         }
-        .btn-red:hover { background-color: #b0132b; color: white; }
+
+        .btn-red:hover {
+            background-color: #b0132b;
+            color: white;
+        }
 
         /* Logo Brand */
         .brand-logo {
             font-size: 2.8rem;
             font-weight: 700;
             color: #fff;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
     </style>
 </head>
@@ -83,7 +106,7 @@
 
     <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
         <div class="col-md-6 col-lg-4">
-            
+
             <div class="text-center mb-4">
                 <div class="brand-logo font-oswald">
                     <i class="bi bi-basketball text-light me-2"></i>RF SPORT
@@ -101,7 +124,7 @@
                         </div>
                     <?php endif; ?>
 
-                    <form action="/auth/process" method="post">
+                    <form action="<?= base_url('auth/process'); ?>" method="post">
                         <div class="mb-4">
                             <label for="username" class="form-label">USERNAME</label>
                             <div class="input-group">

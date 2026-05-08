@@ -13,8 +13,8 @@ class Sewa extends BaseController
 
         $data = [
             'username' => session()->get('username'),
-            // Mengambil daftar lapangan untuk ditampilkan di form pilihan (Dropdown)
-            'lapangan' => $lapanganModel->findAll()
+            // Gunakan fungsi filter yang baru kita buat
+            'lapangan' => $lapanganModel->getLapanganTersedia()
         ];
 
         return view('sewa/create', $data);

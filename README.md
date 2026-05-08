@@ -1,69 +1,228 @@
-# CodeIgniter 4 Application Starter
+# 🏀 Sistem Manajemen Sewa Lapangan Basket & Padel
 
-## What is CodeIgniter?
+Aplikasi web untuk mengelola data lapangan dan melakukan *tracking* waktu penyewaan secara *real-time* dengan fitur *countdown timer*.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+Dikembangkan menggunakan **CodeIgniter 4** dan **Bootstrap 5** sebagai bagian dari ujian praktikum Sistem Multimedia (Sismul).
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+---
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## ✨ Fitur Utama
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+| Fitur | Keterangan |
+|---|---|
+| 🔐 Autentikasi Admin | Login dengan session expire otomatis 8 jam |
+| 🏟️ Master Data Lapangan | CRUD lengkap dengan upload foto lapangan |
+| 📋 Sistem Transaksi | Form penyewaan lapangan basket & padel |
+| ⏱️ Live Timer Dashboard | Countdown real-time dengan sinkronisasi PHP & JavaScript serta alert 10 menit sebelum waktu habis |
 
-## Installation & updates
+---
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## 🛠️ Teknologi yang Digunakan
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+- **Framework:** CodeIgniter 4
+- **Frontend:** Bootstrap 5
+- **Database:** MySQL
+- **Bahasa Pemrograman:** PHP 8.1+
+- **Server Lokal:** XAMPP
 
-## Setup
+---
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## 📦 Instalasi & Setup
 
-## Important Change with index.php
+> **Prasyarat:** Pastikan sudah menginstal XAMPP, Composer, dan PHP 8.1+.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+### 1️⃣ Clone Repository
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+Buka terminal di folder `htdocs` (atau folder kerja kamu), lalu jalankan:
 
-**Please** read the user guide for a better explanation of how CI4 works!
+```bash
+git clone https://github.com/USERNAME/NAMA_REPO.git
+cd NAMA_REPO
+```
 
-## Repository Management
+Jika folder `vendor/` tidak ikut ter-*clone*, jalankan:
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+```bash
+composer install
+```
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+---
 
-## Server Requirements
+### 2️⃣ Setup Database
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+1. Jalankan **Apache** dan **MySQL** melalui XAMPP.
+2. Buka browser dan akses:
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+```text
+http://localhost/phpmyadmin/
+```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+3. Buat database baru dengan nama:
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+```text
+db_sismul
+```
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+4. Import file:
+
+```text
+database/db_sismul.sql
+```
+
+5. Klik tombol **Go** untuk menjalankan import.
+
+---
+
+### 3️⃣ Konfigurasi Environment (.env)
+
+File `.env` tidak di-*push* ke repository demi keamanan.
+
+#### Langkah konfigurasi:
+
+1. Cari file bernama:
+
+```text
+env
+```
+
+2. Duplikat file tersebut lalu rename menjadi:
+
+```text
+.env
+```
+
+3. Buka file `.env`, kemudian ubah konfigurasi berikut:
+
+```ini
+# Base URL Aplikasi
+app.baseURL = 'http://localhost:8080/'
+
+# Timezone
+app.appTimezone = 'Asia/Jakarta'
+
+# Database
+database.default.hostname = 127.0.0.1
+database.default.database = db_sismul
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+```
+
+4. Hapus tanda `#` pada konfigurasi yang digunakan.
+5. Simpan file `.env`.
+
+---
+
+### 4️⃣ Jalankan Aplikasi
+
+Buka terminal di folder project lalu jalankan:
+
+```bash
+php spark serve
+```
+
+Akses aplikasi melalui browser:
+
+```text
+http://localhost:8080/
+```
+
+---
+
+## 🔐 Akun Login Default
+
+| Field | Value |
+|---|---|
+| Username | `admin` |
+| Password | `admin123` |
+
+> ⚠️ Disarankan mengganti password setelah login pertama untuk keamanan.
+
+---
+
+## 🎨 Panduan untuk Developer Frontend
+
+Seluruh tampilan UI berada di folder:
+
+```text
+app/Views/
+```
+
+### Yang dapat dimodifikasi:
+
+- Struktur HTML
+- Komponen Bootstrap
+- Tampilan halaman
+
+### Menambahkan CSS Kustom
+
+Simpan file CSS di:
+
+```text
+public/css/style.css
+```
+
+Lalu panggil pada file view:
+
+```html
+<link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+```
+
+> ⚠️ Jangan mengubah variabel PHP di dalam `<?= ... ?>` agar data dari database tetap berjalan dengan baik.
+
+---
+
+## 📁 Struktur Folder Penting
+
+```text
+├── app/
+│   ├── Controllers/    # Logika aplikasi
+│   ├── Models/         # Query database
+│   └── Views/          # Tampilan UI
+│
+├── database/
+│   └── db_sismul.sql   # File database
+│
+├── public/
+│   ├── css/            # CSS kustom
+│   └── uploads/        # Upload foto lapangan
+│
+└── .env                # Konfigurasi lokal
+```
+
+---
+
+## 🚀 Fitur Countdown Timer
+
+Sistem dilengkapi fitur *live countdown timer* yang:
+
+- Berjalan secara *real-time*
+- Sinkron antara PHP dan JavaScript
+- Memberikan alert 10 menit sebelum waktu sewa habis
+- Membantu admin memonitor status penyewaan lapangan
+
+---
+
+## 🤝 Kontribusi
+
+Pull request dan issue sangat terbuka.
+
+Pastikan:
+
+- Aplikasi dapat dijalankan tanpa error
+- Database sudah sesuai
+- Tidak ada bug sebelum mengajukan PR
+
+---
+
+## 📄 Lisensi
+
+Project ini dibuat untuk kebutuhan pembelajaran dan ujian praktikum Sistem Multimedia.
+
+---
+
+<div align="center">
+
+### 🚀 Selamat Ngoding & Semoga Bermanfaat!
+
+</div>
